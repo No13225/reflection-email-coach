@@ -8,17 +8,16 @@ An LLM agent that turns a message written in Chinese into an English email match
 
 ## How it works
 
-```
-input (Chinese content, recipient, purpose)
-  │
-  ▼
-Writer ── draft ──► Reviewer ── JSON {scores, violations, suggestions}
-  ▲                                │
-  │      avg < threshold           │
-  └───── or violations ────────────┤
-                                   │ avg ≥ threshold and no violations
-                                   ▼
-                     return highest-scoring draft
+```mermaid
+flowchart LR
+    A([Chinese message<br/>+ recipient + purpose]) --> W[Writer<br/>draft email]
+    W --> R[Reviewer<br/>score against rubric]
+    R --> D{avg ≥ threshold<br/>and no violations?}
+    D -- yes --> O([Return best draft])
+    D -- no --> M{max rounds<br/>reached?}
+    M -- no --> V[Writer<br/>revise with feedback]
+    V --> R
+    M -- yes --> O
 ```
 
 - **Writer** (`temperature=0.8`) drafts the email with a subject line, in a tone that fits the recipient (professor, manager, client, colleague, friend).
@@ -32,7 +31,9 @@ Writer ── draft ──► Reviewer ── JSON {scores, violations, suggesti
 
 The UI shows each round's scores and a chart of how they change.
 
-![Score history](assets/score-history.png)
+![Score table](assets/score-table.png)
+
+![Score chart](assets/score-chart.png)
 
 The reflection log shows the reviewer's feedback and the draft for each round.
 
