@@ -9,7 +9,7 @@ An LLM agent that turns a message written in Chinese into an English email match
 ## How it works
 
 ```mermaid
-flowchart TD
+flowchart LR
     A([Chinese message<br/>+ recipient + purpose]) --> W[Writer<br/>draft email]
     W --> R[Reviewer<br/>score against rubric]
     R --> D{avg ≥ threshold<br/>and no violations?}
